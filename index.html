@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GAEL TXT | EXCLUSIVE HUB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --cyan: #00f2ff; --bg: #010409; --glass: rgba(13, 17, 23, 0.8); --border: rgba(0, 242, 255, 0.3); }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            height: 100vh; overflow: hidden; background: var(--bg); color: #fff; 
+            font-family: 'Rajdhani', sans-serif; user-select: none;
+        }
+
+        #particles-js { position: fixed; width: 100%; height: 100%; z-index: 1; }
+
+        /* REPRODUCTOR NEÓN PRO */
+        .music-player {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+            background: var(--glass); border: 1px solid var(--cyan);
+            padding: 10px 18px; border-radius: 50px; display: flex; align-items: center;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.4); backdrop-filter: blur(10px);
+            cursor: pointer; transition: 0.3s;
+        }
+        .music-player:hover { box-shadow: 0 0 30px var(--cyan); transform: translateY(-2px); }
+        .play-btn { color: var(--cyan); font-family: 'Orbitron'; font-size: 0.65rem; font-weight: bold; letter-spacing: 2px; }
+
+        /* ESTRUCTURA DE SLIDE */
+        .wrapper {
+            height: 100vh; width: 100%; position: relative; z-index: 10;
+            transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        section { height: 100vh; width: 100%; display: flex; justify-content: center; align-items: center; padding: 20px; }
+
+        .glass-card {
+            background: var(--glass); border: 1px solid var(--border);
+            width: 100%; max-width: 400px; border-radius: 24px; padding: 35px;
+            text-align: center; backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { font-family: 'Orbitron'; color: var(--cyan); font-size: 2rem; margin-bottom: 20px; text-shadow: 0 0 20px var(--cyan); }
+        
+        .status-badge {
+            display: inline-block; padding: 5px 12px; border-radius: 20px;
+            background: rgba(0, 242, 255, 0.1); color: var(--cyan);
+            font-size: 0.7rem; font-family: 'Orbitron'; margin-bottom: 15px; border: 1px solid var(--border);
+        }
+
+        .info-box {
+            text-align: left; background: rgba(255, 255, 255, 0.05);
+            padding: 18px; border-radius: 15px; margin-bottom: 25px;
+            border-left: 3px solid var(--cyan);
+        }
+        .info-box h3 { font-family: 'Orbitron'; font-size: 0.9rem; margin-bottom: 8px; color: #fff; }
+        .info-box p { font-size: 0.85rem; color: #aaa; line-height: 1.4; }
+
+        /* BOTONES PRO */
+        .btn {
+            display: block; width: 100%; padding: 18px; background: var(--cyan); color: #000;
+            font-weight: 800; text-transform: uppercase; border-radius: 15px;
+            font-family: 'Orbitron'; text-decoration: none; border: none;
+            cursor: pointer; transition: 0.4s; font-size: 0.8rem;
+            box-shadow: 0 5px 15px rgba(0, 242, 255, 0.3);
+        }
+        .btn:hover:not(:disabled) { transform: scale(1.02); box-shadow: 0 8px 25px var(--cyan); }
+        .btn:disabled { background: #1a1f26; color: #444; cursor: not-allowed; box-shadow: none; border: 1px solid #333; }
+
+        .timer { font-size: 3.5rem; color: var(--cyan); font-family: 'Orbitron'; margin: 15px 0; font-weight: 700; text-shadow: 0 0 30px rgba(0, 242, 255, 0.5); }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body onclick="startExp()">
+
+    <audio id="v_welcome"><source src="bienvenida.mp3" type="audio/mpeg"></audio>
+    <audio id="v_music" loop><source src="musica.mp3" type="audio/mpeg"></audio>
+
+    <div id="particles-js"></div>
+
+    <div class="music-player" onclick="handleMusic(event)">
+        <span class="play-btn" id="m_status">♫ STATUS: LOCKED</span>
+    </div>
+
+    <div class="wrapper" id="master">
+        
+        <section>
+            <div class="glass-card">
+                <div class="status-badge">SYSTEM ACTIVE v5.0</div>
+                <h1>GAEL TXT</h1>
+                <div class="info-box">
+                    <h3>FREE FIRE NEWS</h3>
+                    <p>Skins Freestyle 5x5 y texturas premium optimizadas. Inyección de datos segura detectada.</p>
+                </div>
+                <div id="t1" class="timer">15</div>
+                <button id="b1" class="btn" disabled onclick="slide(1)">ACCEDER AL HUB</button>
+            </div>
+        </section>
+
+        <section>
+            <div class="glass-card">
+                <div class="status-badge">SCRIPTS VERIFIED</div>
+                <h1>ROBLOX HUB</h1>
+                <div class="info-box">
+                    <h3>LATENCY REDUCTION</h3>
+                    <p>Mejora de FPS y scripts exclusivos para mapas competitivos. Conexión estable establecida.</p>
+                </div>
+                <div id="t2" class="timer">15</div>
+                <button id="b2" class="btn" disabled onclick="slide(2)">OBTENER ENLACE</button>
+            </div>
+        </section>
+
+        <section>
+            <div class="glass-card">
+                <div class="status-badge">FINAL STEP</div>
+                <h1>DESCARGA</h1>
+                <p style="color:#777; font-size: 0.9rem; margin-bottom: 20px;">Suscríbete para desbloquear el servidor de MediaFire.</p>
+                <a href="https://youtube.com/@GAELXIT" target="_blank" class="btn" style="background:#ff0000; color:#fff;" onclick="verify()">
+                    SUSCRIBIRSE AHORA
+                </a>
+                <div id="dl_box" class="hidden" style="margin-top: 20px;">
+                    <a href="https://www.mediafire.com/file/fayrinxf0lsaezu/TEXTURAS+FREESTYLE+5X5+BY+@GAEL+TXT.zip/file" 
+                       target="_blank" class="btn" style="background:#fff; color:#000;">
+                       DESCARGAR POR MEDIAFIRE
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        const vW = document.getElementById('v_welcome');
+        const vM = document.getElementById('v_music');
+        const mS = document.getElementById('m_status');
+        let active = false;
+
+        function startExp() {
+            if (!active) {
+                active = true;
+                mS.innerText = "♫ PLAYING: WELCOME";
+                vW.play();
+                vW.onended = () => {
+                    vM.volume = 0.4;
+                    vM.play();
+                    mS.innerText = "♫ MUSIC: ON";
+                };
+            }
+        }
+
+        function handleMusic(e) {
+            e.stopPropagation();
+            if (!active) return;
+            if (vM.paused) { vM.play(); mS.innerText = "♫ MUSIC: ON"; }
+            else { vM.pause(); mS.innerText = "♫ MUSIC: PAUSE"; }
+        }
+
+        function runT(time, dId, bId) {
+            let s = time;
+            const d = document.getElementById(dId);
+            const b = document.getElementById(bId);
+            const i = setInterval(() => {
+                d.innerText = s;
+                if (--s < 0) { clearInterval(i); d.innerText = "✓"; b.disabled = false; }
+            }, 1000);
+        }
+
+        window.onload = () => runT(15, 't1', 'b1');
+
+        function slide(n) {
+            document.getElementById('master').style.transform = `translateY(-${n * 100}vh)`;
+            if(n === 1) runT(15, 't2', 'b2');
+        }
+
+        function verify() {
+            setTimeout(() => document.getElementById('dl_box').classList.remove('hidden'), 5000);
+        }
+
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 100, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#00f2ff" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5, "random": true },
+                "size": { "value": 2, "random": true },
+                "line_linked": { "enable": true, "distance": 150, "color": "#00f2ff", "opacity": 0.2, "width": 1 },
+                "move": { "enable": true, "speed": 2, "direction": "none", "random": true, "straight": false, "out_mode": "out" }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" } }
+            }
+        });
+    </script>
+</body>
+</html>
